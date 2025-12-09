@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin - Manage Questions</title>
+    <style>
+        body { font-family: Arial; background:#f5f8fa; padding:20px; }
+        table { width:100%; border-collapse: collapse; background:white; }
+        th, td { padding:10px; border-bottom:1px solid #ddd; text-align:left; vertical-align:top; }
+        th { background:#007bff; color:white; }
+        a.btn { padding:6px 10px; border-radius:6px; color:white; text-decoration:none; margin-right:6px; display:inline-block; }
+        .approve { background:#28a745; }
+        .deactivate { background:#6c757d; }
+        .delete { background:#dc3545; }
+        .close { background:#17a2b8; }
+        .meta { color:#666; font-size:13px; }
+        .no-results { color:#666; font-style:italic; }
+    </style>
+</head>
+<body>
+    <h2>Manage Questions (Admin)</h2>
+
+    <div th:if="${success}" style="color:green; margin-bottom:10px;">[[${success}]]</div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>PostedBy</th>
+            <th>Approved</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+
+        <!-- Iterate over questions -->
+        <tr th:each="q : ${questions}">
+            <td th:text="${q.id}">1</td>
+            <td th:text="${q.title}">Title</td>
+
+            <!-- Safe truncation: show first 120 chars + "..." if longer -->
+            <td>
+                <span th:if="${q.description != null and #strings.length(q.description) > 120}"
+                      th:text="${q.description.substring(0,120)} + '...'">Short desc...</span>
+                <span th:unless="${q.description != null and #strings.length(q.description) > 120}"
+                      th:text="${q.description}">Full description</span>
+            </td>
+
+            <td th:text="${q.postedBy}">postedBy</td>
+            <td th:text="${q.approved} ? 'Yes' : 'No'">No</td>
+            <td th:text="${q.active} ? 'Yes' : 'No'">Yes</td>
+            <td>
+                <a th:href="@{'/api/admin/questions/approve/' + ${q.id}}" class="btn approve">Approve</a>
+                <a th:href="@{'/api/admin/questions/deactivate/' + ${q.id}}" class="btn deactivate">Deactivate</a>
+                <a th:href="@{'/api/admin/questions/close/' + ${q.id}}" class="btn close">Close</a>
+                <a th:href="@{'/api/admin/questions/delete/' + ${q.id}}" class="btn delete">Delete</a>
+            </td>
+        </tr>
+
+        <!-- If no questions -->
+        <tr th:if="${#lists.isEmpty(questions)}">
+            <td colspan="7" class="no-results">No questions found.</td>
+        </tr>
+    </table>
+
+    <br/>
+    <a href="/api/admin/dashboard">Back to Dashboard</a>
+</body>
+</html>

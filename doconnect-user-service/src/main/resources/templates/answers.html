@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Answers - DoConnect</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f0f4f8; padding:30px; text-align:center; }
+        .container { background:white; width:70%; margin:20px auto; padding:24px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.06); text-align:left; }
+        textarea { width:100%; min-height:120px; padding:10px; border-radius:6px; border:1px solid #ccc; }
+        input[type="text"] { width:100%; padding:8px; margin-top:8px; border-radius:6px; border:1px solid #ccc; }
+        button { margin-top:10px; padding:8px 14px; background:#007bff; color:white; border:none; border-radius:6px; cursor:pointer; }
+        .answer-item { background:#f9f9f9; padding:12px; margin:8px 0; border-left:4px solid #007bff; border-radius:6px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2 th:text="${question.title}">Question title</h2>
+    <p th:text="${question.description}">Question description</p>
+    <small>Posted by: <span th:text="${question.postedBy}"></span></small>
+
+    <h3 style="margin-top:18px;">Answers</h3>
+
+    <div th:if="${#lists.isEmpty(answers)}">
+        <p style="font-style:italic;color:#666;">No answers yet. Be the first to reply!</p>
+    </div>
+
+    <div th:each="ans : ${answers}" class="answer-item">
+        <p th:text="${ans.answerText}"></p>
+        <small>Answered by: <span th:text="${ans.answeredBy}"></span></small>
+    </div>
+
+    <!-- Add New Answer -->
+    <div style="margin-top:18px;">
+        <h3>Add Your Answer</h3>
+
+        <!-- IMPORTANT: Posts to the correct mapped controller path including the question id -->
+        <form th:action="@{/api/public/submitAnswer/{id}(id=${question.id})}" method="post" th:object="${answer}">
+            <textarea th:field="*{answerText}" placeholder="Write your answer here..." required></textarea>
+            <input type="text" th:field="*{answeredBy}" placeholder="Your name" required />
+            <button type="submit">Submit Answer</button>
+        </form>
+    </div>
+
+    <br/>
+    <a th:href="@{/api/public/viewQuestions}">← Back to Questions</a>
+</div>
+</body>
+</html>

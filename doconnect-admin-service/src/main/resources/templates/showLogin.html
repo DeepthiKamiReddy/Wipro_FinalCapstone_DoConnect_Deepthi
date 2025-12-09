@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Login - DoConnect</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f3f6f8; display:flex; justify-content:center; align-items:center; height:100vh; }
+    .box { background:white; padding:25px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:360px; }
+    input, button { width:100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #ccc; }
+    button { background:#007bff; color:white; border:none; }
+    .msg { text-align:center; padding:8px; border-radius:6px; margin-bottom:10px; }
+    .error { background:#ffe6e6; color:#a00; border:1px solid #f5c2c2; }
+    .success { background:#e6ffef; color:#0a6; border:1px solid #c8f7d1; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="text-align:center;">Admin Login</h2>
+
+    <!-- show flash messages -->
+    <div th:if="${error}" class="msg error">[[${error}]]</div>
+    <div th:if="${success}" class="msg success">[[${success}]]</div>
+
+    <!-- form action must match controller mapping -->
+    <form th:action="@{/api/admin/login}" method="post">
+      <label>Email:</label>
+      <input type="text" name="email" required />
+
+      <label>Password:</label>
+      <input type="password" name="password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p style="text-align:center;margin-top:10px;">
+      <a th:href="@{/api/admin/showLogin}">Reload</a>
+    </p>
+  </div>
+</body>
+</html>

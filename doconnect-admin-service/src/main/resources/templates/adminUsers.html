@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Users</title>
+    <style>
+        body { font-family: Arial; background:#f3f6f8; padding:20px; }
+        table { width:100%; border-collapse: collapse; background:white; }
+        th, td { padding:12px; border-bottom:1px solid #ccc; text-align:left; }
+        th { background:#007bff; color:white; }
+        a.btn { padding:6px 12px; border-radius:6px; text-decoration:none; color:white; }
+        .deactivate { background:#dc3545; }
+        .activate { background:#28a745; }
+    </style>
+</head>
+<body>
+
+<h2>Manage Users</h2>
+
+<div th:if="${success}" style="color:green;">[[${success}]]</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.name}"></td>
+        <td th:text="${u.email}"></td>
+        <td>
+            <span th:text="${u.active} ? 'Active' : 'Inactive'"></span>
+        </td>
+        <td>
+            <a th:if="${u.active}" 
+               th:href="@{'/api/admin/users/deactivate/' + ${u.id}}" 
+               class="btn deactivate">Deactivate</a>
+
+            <a th:if="${!u.active}" 
+               th:href="@{'/api/admin/users/activate/' + ${u.id}}" 
+               class="btn activate">Activate</a>
+        </td>
+    </tr>
+
+</table>
+
+<br>
+<a href="/api/admin/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

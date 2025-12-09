@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Questions - DoConnect</title>
+    <style>
+        body { background:#f0f4f8; font-family: Arial, sans-serif; text-align:center; padding-top:40px; }
+        .question-card { background:white; width:70%; margin:18px auto; padding:18px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.08); text-align:left; }
+        .btn { display:inline-block; margin:8px 6px; padding:8px 12px; border-radius:6px; text-decoration:none; color:white; }
+        .answer-btn { background:#17a2b8; }
+        .like-btn { background:#28a745; }
+    </style>
+</head>
+<body>
+    <h1>All Questions</h1>
+
+    <form th:action="@{/api/public/searchQuestions}" method="get">
+        <input type="text" name="keyword" placeholder="Search by title, description, or author" th:value="${keyword}" style="padding:8px; width:50%;">
+        <button type="submit" style="padding:8px 12px;">Search</button>
+    </form>
+
+    <div th:if="${#lists.isEmpty(questions)}" style="color:red;margin-top:20px;">
+        <p>No questions found.</p>
+    </div>
+
+    <div th:each="q : ${questions}" class="question-card">
+        <h3 th:text="${q.title}">Title</h3>
+        <p th:text="${q.description}">Description</p>
+        <small>Posted by: <span th:text="${q.postedBy}"></span></small>
+
+        <div style="margin-top:10px;">
+            <!-- Post Answer button opens viewAnswers page where user can submit answer -->
+            <a th:href="@{/api/public/viewAnswers/{id}(id=${q.id})}" class="btn answer-btn">Post / View Answers</a>
+
+            <!-- Only show like to all users (optional) -->
+            <a th:href="@{/api/public/likeQuestion/{id}(id=${q.id})}" class="btn like-btn">👍 Like (<span th:text="${q.likes}">0</span>)</a>
+
+            <!-- Show status -->
+            <div style="margin-top:8px;">
+                <span th:if="${q.completed}" style="color:purple; font-weight:bold;">Status: Resolved</span>
+                <span th:if="${q.approved}" style="color:blue; font-weight:bold; margin-left:8px;">Status: Approved</span>
+            </div>
+        </div>
+    </div>
+
+    <br/><a th:href="@{/api/public/dashboard}">Back to Dashboard</a>
+</body>
+</html>

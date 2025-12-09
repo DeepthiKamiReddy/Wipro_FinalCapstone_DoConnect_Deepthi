@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Post a Question</title>
+    <style>
+        body { font-family: Arial; background: #f0f4f8; text-align: center; padding-top: 60px; }
+        form { background: white; display: inline-block; padding: 24px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.08); }
+        input, textarea { display: block; width: 320px; margin: 10px auto; padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+        button { background:#007bff; color:white; padding:10px 20px; border:none; border-radius:6px; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <h2>Post a New Question</h2>
+
+    <form th:action="@{/api/public/submitQuestion}" method="post" th:object="${question}">
+        <input type="text" th:field="*{title}" placeholder="Enter question title" required>
+        <textarea th:field="*{description}" placeholder="Enter question description" rows="4" required></textarea>
+        <input type="text" th:field="*{postedBy}" placeholder="Your name" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <br/><a th:href="@{/api/public/dashboard}">Back to Dashboard</a>
+</body>
+</html>

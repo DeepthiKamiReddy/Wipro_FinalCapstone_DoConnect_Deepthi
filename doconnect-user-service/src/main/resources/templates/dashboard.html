@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding-top: 80px;
+        }
+        h1 {
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to DoConnect</h1>
+    <div>
+        <!-- UPDATED LINKS -->
+        <a th:href="@{/api/public/showPostQuestion}" class="btn">Post a Question</a>
+       	<a th:href="@{/api/public/viewQuestions}" class="btn">View Questions</a>
+		<a th:href="@{/api/public/logout}" class="btn" style="background: #dc3545;">Logout</a>
+       
+    </div>
+</body>
+</html>

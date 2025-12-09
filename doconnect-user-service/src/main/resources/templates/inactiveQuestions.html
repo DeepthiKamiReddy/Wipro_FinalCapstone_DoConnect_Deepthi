@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inactive Questions - DoConnect</title>
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        h1 { color: #222; margin-top: 40px; }
+        .question-card {
+            background: white;
+            width: 60%;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        .reactivate-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .reactivate-btn:hover {
+            background-color: #218838;
+        }
+        a.back {
+            display: inline-block;
+            margin: 30px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Inactive Questions</h1>
+
+    <div th:if="${#lists.isEmpty(questions)}">
+        <p style="color:red;">No inactive questions found.</p>
+    </div>
+
+    <div th:each="q : ${questions}" class="question-card">
+        <h3 th:text="${q.title}"></h3>
+        <p th:text="${q.description}"></p>
+        <small>Posted by: <span th:text="${q.postedBy}"></span></small><br><br>
+        <a th:href="@{'/reactivateQuestion/' + ${q.id}}">
+            <button class="reactivate-btn">Reactivate</button>
+        </a>
+    </div>
+
+    <a href="/dashboard" class="back">Back to Dashboard</a>
+</body>
+</html>

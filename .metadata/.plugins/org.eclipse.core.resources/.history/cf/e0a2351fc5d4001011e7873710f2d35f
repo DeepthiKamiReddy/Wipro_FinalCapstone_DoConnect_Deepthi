@@ -1,0 +1,30 @@
+server.port=8085
+spring.application.name=doconnect-user-service
+
+# Eureka client configuration
+# Point to the Eureka server (doConnect-eureka) running on port 8761
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+# Allow this app to register with Eureka and fetch the registry
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+# Make instance id include port so multiple instances are distinguishable in Eureka
+eureka.instance.instance-id=${spring.application.name}:${server.port}
+# Prefer IP address for registration (optional)
+eureka.instance.prefer-ip-address=true
+
+# H2 Console
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# H2 DB File Path
+# Connect via H2 TCP server (the app will start the server via H2ServerConfig)
+spring.datasource.url=jdbc:h2:tcp://localhost/E:/DeepthiKamiReddy_final_capstone/doconnect-user-service/data/doconnect-db;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# JPA / Hibernate Settings
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
